@@ -462,6 +462,8 @@ void DSPManager::Do_ARAM_DMA()
 
   // ARAM DMA transfer rate has been measured on real hw
   int ticksToTransfer = (m_aram_dma.Cnt.count / 32) * 246;
+  // HAX: Make transfers take longer to reduce camera change stutter in Rogue Squadron II.
+  ticksToTransfer *= 4;
   core_timing.ScheduleEvent(ticksToTransfer, m_event_type_complete_aram);
 
   // Real hardware DMAs in 32byte chunks, but we can get by with 8byte chunks
