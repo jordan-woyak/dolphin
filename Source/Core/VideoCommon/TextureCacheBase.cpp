@@ -3247,6 +3247,10 @@ TextureCacheBase::ResolveFramebufferCopyData(const FramebufferCopyRawData& copy_
                          (copy_data.half_scale || g_framebuffer_manager->GetEFBScale() != 1 ||
                           copy_data.y_scale > 1.0f);
 
+  // HAX: Never linear filter.
+  // Fixes SimAnimals item interaction with even-multiple IR.
+  result.linear_filter = false;
+
   if (copy_data.dest_stride < result.bytes_per_row)
   {
     // This kind of efb copy results in a scrambled image.
